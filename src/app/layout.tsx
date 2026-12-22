@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next"
+import { Analytics } from "@vercel/analytics/next"
 import { Cormorant_Garamond, Inter, IBM_Plex_Mono } from "next/font/google"
 import "./globals.css"
 
@@ -89,6 +90,7 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col bg-[#F7F5F0] text-[#17171A] overflow-x-hidden">
         {children}
+        <Analytics />
       </body>
     </html>
   )
