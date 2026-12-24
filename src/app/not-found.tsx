@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { ArrowLeft } from "lucide-react"
+import { IconArrowLeft } from "@/components/ui/Icons"
 
 export default function NotFound() {
   return (
@@ -18,7 +18,7 @@ export default function NotFound() {
         href="/"
         className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#1E3A5F] text-white text-sm font-medium hover:bg-[#172B47] transition-colors"
       >
-        <ArrowLeft className="w-4 h-4" />
+        <IconArrowLeft className="w-4 h-4" />
         <span>Return Home</span>
       </Link>
     </main>

@@ -1,32 +1,33 @@
 "use client"
 
+import Link from "next/link"
 import { motion } from "framer-motion"
-import { Eye, Gauge, Layers, ShieldCheck } from "lucide-react"
+import {
+  IconArrowUpRight,
+  IconEye,
+  IconLayers,
+  IconShield,
+  IconSpeed,
+} from "./ui/Icons"
 
-const CRAFT_PILLARS = [
+const SUPPORTING_STANDARDS = [
   {
-    icon: Gauge,
-    title: "Performance First",
-    detail:
-      "Fast initial loads, optimized media pipelines, and smooth 60 FPS interactions across desktop and mobile devices.",
-  },
-  {
-    icon: Eye,
-    title: "Responsive & Accessible",
-    detail:
-      "Semantic markup, clear contrast, keyboard navigation, and reduced-motion support so every interface stays comfortable.",
-  },
-  {
-    icon: Layers,
+    icon: IconLayers,
     title: "Clean Architecture",
     detail:
-      "Modular React, Next.js, and TypeScript components structured for long-term readability and team collaboration.",
+      "Modular React, Next.js, and TypeScript components structured so teams can add features without refactoring core flows.",
   },
   {
-    icon: ShieldCheck,
-    title: "Reliable Delivery",
+    icon: IconEye,
+    title: "Responsive & Accessible",
     detail:
-      "Validated API contracts, secure session flows, graceful error boundaries, and dependable cross-device QA.",
+      "Semantic HTML, strong contrast, keyboard navigation, and reduced-motion support verified from phone screens to wide monitors.",
+  },
+  {
+    icon: IconShield,
+    title: "Reliable Production Delivery",
+    detail:
+      "Validated API contracts, secure token sessions, explicit error states, and careful cross-device QA before release.",
   },
 ] as const
 
@@ -37,13 +38,13 @@ export function WorkspaceSection() {
       className="relative z-10 py-12 sm:py-16 px-5 sm:px-10 max-w-[1360px] mx-auto border-t border-[#17171A]/10"
       aria-label="Engineering Standards"
     >
-      <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+      <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: "some" }}
           transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-          className="lg:col-span-6"
+          className="lg:col-span-6 space-y-4"
         >
           <div className="relative rounded-2xl overflow-hidden atelier-surface-strong aspect-[16/10]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -63,13 +64,25 @@ export function WorkspaceSection() {
                   Focused craft, maintainable code.
                 </p>
               </div>
-              <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#17171A] px-3 py-1 rounded-full bg-white/90">
+              <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#17171A] px-3 py-1 rounded-full bg-white/92">
                 Hyderabad
               </span>
             </div>
           </div>
+
+          <div className="flex items-center justify-between gap-4 px-1 text-xs text-[#57534E]">
+            <span>Want the full background on roles and skills?</span>
+            <Link
+              href="/about"
+              className="inline-flex items-center gap-1 font-medium text-[#1E3A5F] hover:text-[#9A7B4F] transition-colors whitespace-nowrap"
+            >
+              <span>Read about me</span>
+              <IconArrowUpRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
         </motion.div>
 
+        {/* Lead standard spotlight + 3 supporting hairline rows */}
         <div className="lg:col-span-6 space-y-5">
           <motion.div
             initial={{ opacity: 0, y: 16 }}
@@ -86,8 +99,29 @@ export function WorkspaceSection() {
             </h2>
           </motion.div>
 
+          {/* Featured Priority #1 */}
+          <div className="rounded-2xl p-5 bg-[#1E3A5F] text-white space-y-2.5">
+            <div className="flex items-center justify-between gap-3">
+              <span className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-[#E6DFD3]">
+                <IconSpeed className="w-4 h-4 text-[#C8B598]" />
+                Priority 01 · Performance First
+              </span>
+              <span className="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-white/12 text-white">
+                60 FPS target
+              </span>
+            </div>
+            <p className="font-editorial text-2xl leading-snug">
+              Fast loads and steady motion come before decoration.
+            </p>
+            <p className="text-xs sm:text-sm text-white/80 leading-relaxed">
+              Every build optimizes fonts, media sizing, bundle splits, and animation
+              transforms so pages stay responsive on mid-range phones as well as
+              desktop hardware.
+            </p>
+          </div>
+
           <div className="divide-y divide-[#17171A]/10 border-y border-[#17171A]/10">
-            {CRAFT_PILLARS.map((item, idx) => {
+            {SUPPORTING_STANDARDS.map((item, idx) => {
               const Icon = item.icon
               return (
                 <motion.div
@@ -98,7 +132,7 @@ export function WorkspaceSection() {
                   transition={{ duration: 0.45, delay: idx * 0.05, ease: [0.22, 1, 0.36, 1] }}
                   className="py-3 flex items-start gap-3.5"
                 >
-                  <span className="w-8 h-8 rounded-full border border-[#1E3A5F]/20 bg-[#1E3A5F]/8 flex items-center justify-center shrink-0 mt-0.5 text-[#1E3A5F]">
+                  <span className="w-8 h-8 rounded-full border border-[#1E3A5F]/20 bg-[#1E3A5F]/6 flex items-center justify-center shrink-0 mt-0.5 text-[#1E3A5F]">
                     <Icon className="w-4 h-4" />
                   </span>
                   <div>

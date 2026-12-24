@@ -3,16 +3,16 @@
 import { useEffect, useMemo, useRef, useState } from "react"
 import { AnimatePresence, motion } from "framer-motion"
 import {
-  ArrowUpRight,
-  Compass,
-  Copy,
-  FileText,
-  Layers,
-  Mail,
-  Phone,
-  Search,
-  X,
-} from "lucide-react"
+  IconArrowUpRight,
+  IconClose,
+  IconCompass,
+  IconCopy,
+  IconDocument,
+  IconLayers,
+  IconMail,
+  IconPhone,
+  IconSearch,
+} from "./Icons"
 import { CASE_STUDIES, NAV_ITEMS, SITE, type CaseStudy } from "@/lib/constants"
 import { useToast } from "./ToastProvider"
 
@@ -27,7 +27,7 @@ interface PaletteAction {
   group: string
   title: string
   subtitle: string
-  icon: typeof Compass
+  icon: typeof IconCompass
   run: () => void
 }
 
@@ -43,7 +43,7 @@ export function CommandPalette({ open, onClose, onSelectProject }: CommandPalett
       group: "Sections",
       title: `Go to ${item.label}`,
       subtitle: item.href.replace("#", ""),
-      icon: Compass,
+      icon: IconCompass,
       run: () => {
         document.querySelector(item.href)?.scrollIntoView({ behavior: "smooth" })
         onClose()
@@ -55,7 +55,7 @@ export function CommandPalette({ open, onClose, onSelectProject }: CommandPalett
       group: "Selected Work",
       title: study.title,
       subtitle: `${study.kind} · ${study.domain}`,
-      icon: Layers,
+      icon: IconLayers,
       run: () => {
         onClose()
         document.querySelector("#work")?.scrollIntoView({ behavior: "smooth" })
@@ -69,7 +69,7 @@ export function CommandPalette({ open, onClose, onSelectProject }: CommandPalett
         group: "Contact",
         title: "Copy email address",
         subtitle: SITE.email,
-        icon: Copy,
+        icon: IconCopy,
         run: () => {
           navigator.clipboard
             ?.writeText(SITE.email)
@@ -83,7 +83,7 @@ export function CommandPalette({ open, onClose, onSelectProject }: CommandPalett
         group: "Contact",
         title: "Copy phone number",
         subtitle: SITE.phoneFormatted,
-        icon: Phone,
+        icon: IconPhone,
         run: () => {
           navigator.clipboard
             ?.writeText(SITE.phoneFormatted)
@@ -97,7 +97,7 @@ export function CommandPalette({ open, onClose, onSelectProject }: CommandPalett
         group: "Contact",
         title: "Compose email",
         subtitle: "Open mail application",
-        icon: Mail,
+        icon: IconMail,
         run: () => {
           window.location.href = `mailto:${SITE.email}`
           onClose()
@@ -108,7 +108,7 @@ export function CommandPalette({ open, onClose, onSelectProject }: CommandPalett
         group: "Contact",
         title: "Request resume PDF",
         subtitle: "Pre-filled email subject",
-        icon: FileText,
+        icon: IconDocument,
         run: () => {
           window.location.href = `mailto:${SITE.email}?subject=Resume%20Request`
           onClose()
@@ -184,7 +184,7 @@ export function CommandPalette({ open, onClose, onSelectProject }: CommandPalett
             className="w-full max-w-xl atelier-surface-strong rounded-2xl overflow-hidden"
           >
             <div className="flex items-center gap-3 px-4 py-3.5 border-b border-[#17171A]/10 bg-white/80">
-              <Search className="w-4 h-4 text-[#1E3A5F] shrink-0" />
+              <IconSearch className="w-4 h-4 text-[#1E3A5F] shrink-0" />
               <input
                 ref={inputRef}
                 value={query}
@@ -201,7 +201,7 @@ export function CommandPalette({ open, onClose, onSelectProject }: CommandPalett
                 className="w-7 h-7 rounded-full border border-[#17171A]/15 flex items-center justify-center text-[#57534E] hover:text-[#17171A] transition-colors cursor-pointer"
                 aria-label="Close index"
               >
-                <X className="w-3.5 h-3.5" />
+                <IconClose className="w-3.5 h-3.5" />
               </button>
             </div>
 
@@ -239,7 +239,7 @@ export function CommandPalette({ open, onClose, onSelectProject }: CommandPalett
                           </p>
                         </div>
                       </div>
-                      <ArrowUpRight className="w-3.5 h-3.5 shrink-0 text-[#57534E]" />
+                      <IconArrowUpRight className="w-3.5 h-3.5 shrink-0 text-[#57534E]" />
                     </button>
                   )
                 })

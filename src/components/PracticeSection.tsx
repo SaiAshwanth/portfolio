@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import { AnimatePresence, motion } from "framer-motion"
-import { Minus, Plus } from "lucide-react"
+import { IconMinus, IconPlus } from "./ui/Icons"
 import {
   ENGINEERING_PILLARS,
   EXPERIENCES,
@@ -75,7 +75,7 @@ export function PracticeSection() {
                     </h3>
                   </div>
                   <span className="text-[#1E3A5F] shrink-0">
-                    {isOpen ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
+                    {isOpen ? <IconMinus className="w-4 h-4" /> : <IconPlus className="w-4 h-4" />}
                   </span>
                 </button>
 
@@ -113,18 +113,34 @@ export function PracticeSection() {
       </div>
 
       <div className="pt-10 border-t border-[#17171A]/10">
-        <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#57534E] mb-6">
-          Delivery Process
-        </p>
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-6">
-          {WORKFLOW_PHASES.map((phase) => (
-            <div key={phase.step} className="border-l border-[#1E3A5F]/30 pl-4 space-y-1.5">
-              <span className="font-mono text-xs text-[#9A7B4F] font-medium">{phase.step}</span>
-              <h3 className="text-sm font-semibold text-[#17171A]">{phase.title}</h3>
-              <p className="text-xs text-[#57534E] leading-relaxed">{phase.detail}</p>
-            </div>
-          ))}
+        <div className="flex flex-wrap items-baseline justify-between gap-2 mb-6">
+          <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#57534E]">
+            Delivery Process
+          </p>
+          <p className="text-xs text-[#57534E]">
+            Six clear stages from initial scope to production release.
+          </p>
         </div>
+
+        {/* Ordered horizontal hairline ledger (no 3-column card grid) */}
+        <ol className="divide-y divide-[#17171A]/10 border-y border-[#17171A]/10 lg:flex lg:divide-y-0 lg:divide-x">
+          {WORKFLOW_PHASES.map((phase, idx) => (
+            <li
+              key={phase.step}
+              className={`py-4 lg:py-5 lg:px-4 first:lg:pl-0 last:lg:pr-0 flex lg:flex-col items-baseline lg:items-start gap-4 lg:gap-1.5 ${
+                idx === 2 ? "lg:flex-[1.35] lg:bg-[#1E3A5F]/[0.03]" : "lg:flex-1"
+              }`}
+            >
+              <span className="font-mono text-xs text-[#9A7B4F] font-medium shrink-0">
+                {phase.step}
+              </span>
+              <div className="space-y-0.5">
+                <h3 className="text-sm font-semibold text-[#17171A]">{phase.title}</h3>
+                <p className="text-xs text-[#57534E] leading-relaxed">{phase.detail}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   )

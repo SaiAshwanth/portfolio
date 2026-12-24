@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react"
 import { AnimatePresence, motion } from "framer-motion"
-import { ArrowLeft, ArrowRight, Check, X } from "lucide-react"
+import { IconArrowLeft, IconArrowRight, IconCheck, IconClose } from "./ui/Icons"
 import { CASE_STUDIES, type CaseStudy } from "@/lib/constants"
 import { DevicePreview } from "./DevicePreview"
 
@@ -79,7 +79,7 @@ export function CaseStudyModal({ study, onClose, onSelect }: CaseStudyModalProps
             <div className="px-4 sm:px-6 py-3 border-b border-[#17171A]/10 flex items-center justify-between gap-3 shrink-0 bg-white/90">
               <div className="flex items-center gap-2.5 min-w-0">
                 <span className="font-mono text-[10px] sm:text-[11px] text-[#9A7B4F] font-medium shrink-0">
-                  {study.index} — {study.year}
+                  {study.index} · {study.year}
                 </span>
                 <span className="text-[#17171A]/20 shrink-0">|</span>
                 <span className="text-[11px] sm:text-xs text-[#57534E] truncate">
@@ -93,7 +93,7 @@ export function CaseStudyModal({ study, onClose, onSelect }: CaseStudyModalProps
                 aria-label="Close case study"
                 className="w-7 h-7 rounded-full border border-[#17171A]/15 flex items-center justify-center text-[#17171A] hover:border-[#1E3A5F] hover:text-[#1E3A5F] transition-colors cursor-pointer shrink-0"
               >
-                <X className="w-3.5 h-3.5" />
+                <IconClose className="w-3.5 h-3.5" />
               </button>
             </div>
 
@@ -170,7 +170,7 @@ export function CaseStudyModal({ study, onClose, onSelect }: CaseStudyModalProps
                               key={cap}
                               className="rounded-lg p-2.5 bg-white border border-[#17171A]/8 flex items-start gap-2 text-xs text-[#17171A] leading-snug"
                             >
-                              <Check className="w-3.5 h-3.5 text-[#1E3A5F] shrink-0 mt-0.5" />
+                              <IconCheck className="w-3.5 h-3.5 text-[#1E3A5F] shrink-0 mt-0.5" />
                               <span>{cap}</span>
                             </li>
                           ))}
@@ -233,7 +233,7 @@ export function CaseStudyModal({ study, onClose, onSelect }: CaseStudyModalProps
                   onClick={() => onSelect(prevStudy)}
                   className="flex items-center gap-1.5 text-[11px] sm:text-xs text-[#57534E] hover:text-[#1E3A5F] font-medium transition-colors cursor-pointer truncate max-w-[40%]"
                 >
-                  <ArrowLeft className="w-3.5 h-3.5 shrink-0" />
+                  <IconArrowLeft className="w-3.5 h-3.5 shrink-0" />
                   <span className="truncate hidden sm:inline">{prevStudy.title}</span>
                   <span className="sm:hidden">Prev</span>
                 </button>
@@ -251,7 +251,7 @@ export function CaseStudyModal({ study, onClose, onSelect }: CaseStudyModalProps
                 >
                   <span className="truncate hidden sm:inline">{nextStudy.title}</span>
                   <span className="sm:hidden">Next</span>
-                  <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+                  <IconArrowRight className="w-3.5 h-3.5 shrink-0" />
                 </button>
               )}
             </div>

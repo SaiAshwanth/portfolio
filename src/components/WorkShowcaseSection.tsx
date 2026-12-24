@@ -3,12 +3,12 @@
 import { useState } from "react"
 import { AnimatePresence, motion } from "framer-motion"
 import {
-  ArrowLeft,
-  ArrowRight,
-  ArrowUpRight,
-  Monitor,
-  Smartphone,
-} from "lucide-react"
+  IconArrowLeft,
+  IconArrowRight,
+  IconArrowUpRight,
+  IconMonitor,
+  IconSmartphone,
+} from "./ui/Icons"
 import { CASE_STUDIES, type CaseStudy } from "@/lib/constants"
 import { DevicePreview } from "./DevicePreview"
 
@@ -68,7 +68,7 @@ export function WorkShowcaseSection({ onSelectProject }: WorkShowcaseSectionProp
             <span className="italic text-[#1E3A5F]">scale</span>
           </h2>
           <p className="mt-2 max-w-lg text-sm text-[#57534E] leading-relaxed">
-            Production web platforms and cross-platform mobile apps — select a project
+            Production web platforms and cross-platform mobile apps. Select a project
             to preview or open the full case study.
           </p>
         </motion.div>
@@ -127,7 +127,7 @@ export function WorkShowcaseSection({ onSelectProject }: WorkShowcaseSectionProp
                 <motion.div
                   key={`bg-${active.id}`}
                   initial={{ opacity: 0, scale: 1.06 }}
-                  animate={{ opacity: 0.2, scale: 1 }}
+                  animate={{ opacity: 0.14, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.98 }}
                   transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
                   className="pointer-events-none absolute inset-0"
@@ -137,7 +137,7 @@ export function WorkShowcaseSection({ onSelectProject }: WorkShowcaseSectionProp
                   <img
                     src={active.photo}
                     alt=""
-                    className="w-full h-full object-cover blur-[1px]"
+                    className="w-full h-full object-cover"
                   />
                 </motion.div>
               </AnimatePresence>
@@ -152,9 +152,9 @@ export function WorkShowcaseSection({ onSelectProject }: WorkShowcaseSectionProp
               <div className="relative z-10 flex items-center justify-between gap-2 mb-2">
                 <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/80 backdrop-blur-sm border border-[#17171A]/10 font-mono text-[10px] uppercase tracking-[0.16em] text-[#17171A]">
                   {active.kind === "Web" ? (
-                    <Monitor className="w-3 h-3 text-[#1E3A5F]" />
+                    <IconMonitor className="w-3 h-3 text-[#1E3A5F]" />
                   ) : (
-                    <Smartphone className="w-3 h-3 text-[#9A7B4F]" />
+                    <IconSmartphone className="w-3 h-3 text-[#9A7B4F]" />
                   )}
                   <span>
                     {active.index} · {active.kind}
@@ -251,7 +251,7 @@ export function WorkShowcaseSection({ onSelectProject }: WorkShowcaseSectionProp
                   className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#1E3A5F] text-white text-xs font-medium hover:bg-[#172B47] transition-colors cursor-pointer"
                 >
                   <span>Open Case Study</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  <IconArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </button>
 
                 <div className="flex items-center gap-1.5">
@@ -261,7 +261,7 @@ export function WorkShowcaseSection({ onSelectProject }: WorkShowcaseSectionProp
                     aria-label="Previous project"
                     className="w-8 h-8 rounded-full border border-[#17171A]/14 flex items-center justify-center text-[#17171A] hover:border-[#1E3A5F] hover:text-[#1E3A5F] transition-colors cursor-pointer"
                   >
-                    <ArrowLeft className="w-3.5 h-3.5" />
+                    <IconArrowLeft className="w-3.5 h-3.5" />
                   </button>
                   <span className="font-mono text-[10px] text-[#57534E] min-w-[36px] text-center">
                     {String(activeIdx + 1).padStart(2, "0")}/
@@ -273,7 +273,7 @@ export function WorkShowcaseSection({ onSelectProject }: WorkShowcaseSectionProp
                     aria-label="Next project"
                     className="w-8 h-8 rounded-full border border-[#17171A]/14 flex items-center justify-center text-[#17171A] hover:border-[#1E3A5F] hover:text-[#1E3A5F] transition-colors cursor-pointer"
                   >
-                    <ArrowRight className="w-3.5 h-3.5" />
+                    <IconArrowRight className="w-3.5 h-3.5" />
                   </button>
                 </div>
               </div>
@@ -355,7 +355,7 @@ export function WorkShowcaseSection({ onSelectProject }: WorkShowcaseSectionProp
                         <span>{study.year}</span>
                         {isActive && (
                           <span className="hidden sm:inline text-[#1E3A5F] font-medium">
-                            — {study.statValue}
+                            · {study.statValue}
                           </span>
                         )}
                       </div>
@@ -388,7 +388,7 @@ export function WorkShowcaseSection({ onSelectProject }: WorkShowcaseSectionProp
                           : "border-[#17171A]/15 text-[#57534E] group-hover:border-[#1E3A5F] group-hover:text-[#1E3A5F]"
                       }`}
                     >
-                      <ArrowUpRight className="w-3.5 h-3.5" />
+                      <IconArrowUpRight className="w-3.5 h-3.5" />
                     </button>
                   </div>
                 </motion.div>

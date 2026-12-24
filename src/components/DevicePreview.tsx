@@ -55,12 +55,12 @@ export function DevicePreview({
           isModal ? "py-2 sm:py-3" : "py-2"
         }`}
       >
+        {/* Grounded studio surface shadow (no blurred glow blob) */}
         <div
           aria-hidden="true"
-          className="absolute w-36 h-36 rounded-full blur-2xl transition-opacity duration-500"
+          className="absolute bottom-0 w-24 h-2 rounded-full bg-[#17171A]/15 transition-transform duration-500"
           style={{
-            background: "radial-gradient(circle, rgba(30,58,95,0.18), transparent 70%)",
-            opacity: hovered ? 0.85 : 0.45,
+            transform: hovered ? "scaleX(1.08)" : "scaleX(1)",
           }}
         />
 
@@ -172,12 +172,12 @@ export function DevicePreview({
         isModal ? "py-2 px-1" : "py-2 px-2"
       }`}
     >
+      {/* Grounded contact shadow bar beneath laptop hinge */}
       <div
         aria-hidden="true"
-        className="absolute w-56 h-28 rounded-full blur-2xl transition-opacity duration-500"
+        className="absolute bottom-1 w-48 sm:w-56 h-2 rounded-full bg-[#17171A]/12 transition-transform duration-500"
         style={{
-          background: "radial-gradient(circle, rgba(30,58,95,0.14), transparent 72%)",
-          opacity: hovered ? 0.85 : 0.4,
+          transform: hovered ? "scaleX(1.05)" : "scaleX(1)",
         }}
       />
 
@@ -246,16 +246,25 @@ export function DevicePreview({
                 </div>
               </div>
 
-              <div className="grid grid-cols-3 gap-1.5">
-                {m.metrics.map((metric) => (
+              {/* Lead metric + two compact supporting figures */}
+              <div className="grid grid-cols-12 gap-1.5">
+                {m.metrics.map((metric, idx) => (
                   <div
                     key={metric.label}
-                    className="rounded bg-white border border-[#17171A]/8 px-1.5 py-1"
+                    className={`rounded border px-1.5 py-1 ${
+                      idx === 0
+                        ? "col-span-6 bg-[#1E3A5F]/[0.05] border-[#1E3A5F]/18"
+                        : "col-span-3 bg-white border-[#17171A]/8"
+                    }`}
                   >
                     <p className="text-[5px] text-[#78716C] uppercase truncate">
                       {metric.label}
                     </p>
-                    <p className="text-[8px] font-semibold text-[#17171A]">
+                    <p
+                      className={`font-semibold truncate ${
+                        idx === 0 ? "text-[9px] text-[#1E3A5F]" : "text-[8px] text-[#17171A]"
+                      }`}
+                    >
                       {metric.value}
                     </p>
                   </div>

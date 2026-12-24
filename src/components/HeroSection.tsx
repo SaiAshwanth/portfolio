@@ -2,14 +2,20 @@
 
 import { useEffect, useState } from "react"
 import { AnimatePresence, motion } from "framer-motion"
-import { ArrowDownRight, ArrowUpRight, Layers, Monitor, Smartphone } from "lucide-react"
+import {
+  IconArrowDownRight,
+  IconArrowUpRight,
+  IconLayers,
+  IconMonitor,
+  IconSmartphone,
+} from "./ui/Icons"
 import { SITE } from "@/lib/constants"
 
 const FOCUS_MODES = [
   {
     id: "web",
     label: "Web",
-    icon: Monitor,
+    icon: IconMonitor,
     metric: "Next.js & React",
     headline: "Multi-role enterprise platforms",
     detail:
@@ -19,7 +25,7 @@ const FOCUS_MODES = [
   {
     id: "mobile",
     label: "Mobile",
-    icon: Smartphone,
+    icon: IconSmartphone,
     metric: "React Native",
     headline: "iOS & Android production apps",
     detail:
@@ -29,7 +35,7 @@ const FOCUS_MODES = [
   {
     id: "spatial",
     label: "3D & UI",
-    icon: Layers,
+    icon: IconLayers,
     metric: "Three.js & Motion",
     headline: "Interactive product storytelling",
     detail:
@@ -134,7 +140,7 @@ export function HeroSection() {
               className="group px-6 py-3 rounded-full bg-[#1E3A5F] text-white text-sm font-medium inline-flex items-center gap-2 hover:bg-[#172B47] shadow-[0_10px_26px_rgba(30,58,95,0.2)] transition-colors cursor-pointer"
             >
               <span>View Projects</span>
-              <ArrowDownRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
+              <IconArrowDownRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
             </button>
 
             <a
@@ -142,7 +148,7 @@ export function HeroSection() {
               className="px-5 py-3 rounded-full border border-[#17171A]/18 bg-white/80 backdrop-blur-md text-sm font-medium text-[#17171A] inline-flex items-center gap-2 hover:border-[#1E3A5F] hover:text-[#1E3A5F] transition-colors"
             >
               <span>Request Resume</span>
-              <ArrowUpRight className="w-4 h-4" />
+              <IconArrowUpRight className="w-4 h-4" />
             </a>
           </motion.div>
         </div>

@@ -1,8 +1,9 @@
 "use client"
 
+import Link from "next/link"
 import { useEffect, useState } from "react"
 import { AnimatePresence, motion } from "framer-motion"
-import { Menu, Search, X } from "lucide-react"
+import { IconClose, IconMenu, IconSearch } from "./ui/Icons"
 import { NAV_ITEMS, SITE } from "@/lib/constants"
 
 interface NavigationProps {
@@ -87,6 +88,12 @@ export function Navigation({ onOpenCommand }: NavigationProps) {
               </a>
             )
           })}
+          <Link
+            href="/about"
+            className="text-xs tracking-[0.04em] text-[#57534E] hover:text-[#17171A] transition-colors py-1"
+          >
+            About
+          </Link>
         </nav>
 
         <div className="flex items-center gap-3">
@@ -96,18 +103,18 @@ export function Navigation({ onOpenCommand }: NavigationProps) {
             aria-label="Quick search"
             className="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-[#17171A]/12 bg-white/75 text-xs text-[#57534E] hover:text-[#17171A] hover:border-[#1E3A5F]/35 transition-colors cursor-pointer"
           >
-            <Search className="w-3.5 h-3.5" />
+            <IconSearch className="w-3.5 h-3.5" />
             <span>Index</span>
             <kbd className="font-mono text-[10px] text-[#78716C]">⌘K</kbd>
           </button>
 
-          <a
-            href={`mailto:${SITE.email}`}
+          <Link
+            href="/contact"
             className="hidden lg:inline-flex items-center gap-2 text-xs font-medium text-[#1E3A5F] hover:text-[#9A7B4F] transition-colors"
           >
             <span className="w-1.5 h-1.5 rounded-full bg-[#2E6F4E]" aria-hidden="true" />
             <span>Available</span>
-          </a>
+          </Link>
 
           <button
             type="button"
@@ -116,7 +123,7 @@ export function Navigation({ onOpenCommand }: NavigationProps) {
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileOpen}
           >
-            {mobileOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+            {mobileOpen ? <IconClose className="w-4 h-4" /> : <IconMenu className="w-4 h-4" />}
           </button>
         </div>
       </div>
@@ -144,6 +151,20 @@ export function Navigation({ onOpenCommand }: NavigationProps) {
                   {item.label}
                 </a>
               ))}
+              <Link
+                href="/about"
+                onClick={() => setMobileOpen(false)}
+                className="block py-3 border-b border-[#17171A]/8 text-base font-editorial text-[#17171A] hover:text-[#1E3A5F] transition-colors"
+              >
+                About
+              </Link>
+              <Link
+                href="/contact"
+                onClick={() => setMobileOpen(false)}
+                className="block py-3 border-b border-[#17171A]/8 text-base font-editorial text-[#17171A] hover:text-[#1E3A5F] transition-colors"
+              >
+                Contact
+              </Link>
               <button
                 type="button"
                 onClick={() => {
@@ -152,7 +173,7 @@ export function Navigation({ onOpenCommand }: NavigationProps) {
                 }}
                 className="w-full mt-3 py-2.5 rounded-full border border-[#1E3A5F]/35 text-xs font-medium text-[#1E3A5F] flex items-center justify-center gap-2"
               >
-                <Search className="w-3.5 h-3.5" />
+                <IconSearch className="w-3.5 h-3.5" />
                 Open Quick Index
               </button>
             </div>

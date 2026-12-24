@@ -2,7 +2,7 @@
 
 import { createContext, useCallback, useContext, useState, type ReactNode } from "react"
 import { AnimatePresence, motion } from "framer-motion"
-import { Check } from "lucide-react"
+import { IconCheck } from "./Icons"
 
 interface ToastItem {
   id: number
@@ -48,7 +48,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
               transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
               className="atelier-surface-strong rounded-full px-4 py-2.5 flex items-center gap-2.5 text-xs font-medium text-[#17171A]"
             >
-              <Check className="w-3.5 h-3.5 text-[#1E3A5F]" />
+              <IconCheck className="w-3.5 h-3.5 text-[#1E3A5F]" />
               <span>{toast.message}</span>
             </motion.div>
           ))}

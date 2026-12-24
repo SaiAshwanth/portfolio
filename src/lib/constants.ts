@@ -89,9 +89,9 @@ export const CASE_STUDIES: CaseStudy[] = [
       ],
       nav: ["Schedule", "Patients", "Wards", "Reports"],
       rows: [
-        { title: "Dr. Rao — Cardiology", tag: "09:30 AM", status: "Confirmed" },
+        { title: "Dr. Rao, Cardiology", tag: "09:30 AM", status: "Confirmed" },
         { title: "Intake Verification #402", tag: "09:45 AM", status: "In Review" },
-        { title: "Dr. Mehta — Diagnostics", tag: "10:15 AM", status: "Ready" },
+        { title: "Dr. Mehta, Diagnostics", tag: "10:15 AM", status: "Ready" },
       ],
     },
   },
@@ -446,13 +446,13 @@ export const WORKFLOW_PHASES = [
 export const EXPERIENCES = [
   {
     role: "Senior Software Engineer",
-    period: "Nov 2025 — Present",
+    period: "Nov 2025 to Present",
     summary:
       "Leading frontend architecture and cross-platform mobile delivery for enterprise products across web and React Native stacks, guiding UI craft and reliability.",
   },
   {
     role: "Associate Software Engineer",
-    period: "Jul 2025 — Nov 2025",
+    period: "Jul 2025 to Nov 2025",
     summary:
       "Delivered cross-platform React Native applications, responsive Next.js interfaces, and resilient REST API integrations across diverse business domains.",
   },

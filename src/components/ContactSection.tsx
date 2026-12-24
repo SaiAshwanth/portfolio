@@ -2,7 +2,14 @@
 
 import { useRef, useState } from "react"
 import { motion } from "framer-motion"
-import { ArrowUpRight, Check, Copy, Mail, MapPin, Phone } from "lucide-react"
+import {
+  IconArrowUpRight,
+  IconCheck,
+  IconCopy,
+  IconMail,
+  IconPhone,
+  IconPin,
+} from "./ui/Icons"
 import { SITE } from "@/lib/constants"
 import { useToast } from "./ui/ToastProvider"
 
@@ -69,8 +76,8 @@ export function ContactSection() {
               <span className="italic text-[#1E3A5F]">together.</span>
             </h2>
             <p className="mt-3 text-sm sm:text-[15px] text-[#57534E] max-w-lg leading-relaxed">
-              Open to Senior Frontend, Full-Stack Web, and React Native opportunities —
-              based in {SITE.location} and available for remote teams worldwide.
+              Open to Senior Frontend, Full-Stack Web, and React Native opportunities.
+              Based in {SITE.location}, available for remote teams worldwide.
             </p>
           </div>
 
@@ -81,7 +88,7 @@ export function ContactSection() {
               className="w-full atelier-surface rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-4 hover:border-[#1E3A5F]/40 transition-colors text-left cursor-pointer"
             >
               <div className="flex items-center gap-3.5 min-w-0">
-                <Mail className="w-4 h-4 text-[#1E3A5F] shrink-0" />
+                <IconMail className="w-4 h-4 text-[#1E3A5F] shrink-0" />
                 <div className="min-w-0">
                   <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#57534E]">
                     Email
@@ -90,9 +97,9 @@ export function ContactSection() {
                 </div>
               </div>
               {copiedField === "Email" ? (
-                <Check className="w-4 h-4 text-[#2E6F4E] shrink-0" />
+                <IconCheck className="w-4 h-4 text-[#2E6F4E] shrink-0" />
               ) : (
-                <Copy className="w-4 h-4 text-[#57534E] shrink-0" />
+                <IconCopy className="w-4 h-4 text-[#57534E] shrink-0" />
               )}
             </button>
 
@@ -102,7 +109,7 @@ export function ContactSection() {
               className="w-full atelier-surface rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-4 hover:border-[#1E3A5F]/40 transition-colors text-left cursor-pointer"
             >
               <div className="flex items-center gap-3.5 min-w-0">
-                <Phone className="w-4 h-4 text-[#1E3A5F] shrink-0" />
+                <IconPhone className="w-4 h-4 text-[#1E3A5F] shrink-0" />
                 <div>
                   <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#57534E]">
                     Phone
@@ -111,9 +118,9 @@ export function ContactSection() {
                 </div>
               </div>
               {copiedField === "Phone" ? (
-                <Check className="w-4 h-4 text-[#2E6F4E] shrink-0" />
+                <IconCheck className="w-4 h-4 text-[#2E6F4E] shrink-0" />
               ) : (
-                <Copy className="w-4 h-4 text-[#57534E] shrink-0" />
+                <IconCopy className="w-4 h-4 text-[#57534E] shrink-0" />
               )}
             </button>
           </div>
@@ -126,7 +133,7 @@ export function ContactSection() {
               className="inline-flex items-center gap-1 hover:text-[#1E3A5F] font-medium transition-colors"
             >
               <span>LinkedIn</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
+              <IconArrowUpRight className="w-3.5 h-3.5" />
             </a>
             <a
               href={SITE.github}
@@ -135,10 +142,10 @@ export function ContactSection() {
               className="inline-flex items-center gap-1 hover:text-[#1E3A5F] font-medium transition-colors"
             >
               <span>GitHub</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
+              <IconArrowUpRight className="w-3.5 h-3.5" />
             </a>
             <span className="inline-flex items-center gap-1.5">
-              <MapPin className="w-3.5 h-3.5 text-[#9A7B4F]" />
+              <IconPin className="w-3.5 h-3.5 text-[#9A7B4F]" />
               {SITE.location}
             </span>
           </div>
@@ -216,7 +223,7 @@ export function ContactSection() {
 
               {submitted && (
                 <p role="status" className="text-xs text-[#2E6F4E]">
-                  Email draft opened — or{" "}
+                  Email draft opened. You can also{" "}
                   <a href={`mailto:${SITE.email}`} className="underline font-medium">
                     email directly
                   </a>

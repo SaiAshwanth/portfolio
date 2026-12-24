@@ -181,12 +181,12 @@ export function TechLogosSection() {
           </h2>
         </div>
         <p className="text-sm text-[#57534E] max-w-md leading-relaxed">
-          {active.name} — {active.detail}
+          <span className="font-medium text-[#17171A]">{active.name}:</span> {active.detail}
         </p>
       </motion.div>
 
       {/* Interactive Animated Logo Grid */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 mb-8">
+      <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-3 mb-8">
         {TECHNOLOGIES.map((tech, idx) => {
           const isSelected = active.name === tech.name
           return (

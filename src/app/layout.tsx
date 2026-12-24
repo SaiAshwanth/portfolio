@@ -40,9 +40,9 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "Veerabathini Sai Ashwanth — Senior Software Engineer",
+  title: "Veerabathini Sai Ashwanth | Senior Software Engineer",
   description:
-    "Engineering portfolio of Veerabathini Sai Ashwanth — Senior Software Engineer building fast, refined web, mobile, and interactive 3D applications.",
+    "Engineering portfolio of Veerabathini Sai Ashwanth, a Senior Software Engineer building fast, reliable web, mobile, and interactive 3D applications.",
   keywords: [
     "Veerabathini Sai Ashwanth",
     "Senior Software Engineer",
@@ -53,7 +53,7 @@ export const metadata: Metadata = {
     "Framer Motion",
   ],
   openGraph: {
-    title: "Veerabathini Sai Ashwanth — Senior Software Engineer",
+    title: "Veerabathini Sai Ashwanth | Senior Software Engineer",
     description:
       "Building fast, refined web, mobile, and interactive 3D experiences where craftsmanship and performance meet.",
     type: "website",
@@ -62,13 +62,13 @@ export const metadata: Metadata = {
         url: "/images/studio-workspace-light.jpg",
         width: 1280,
         height: 720,
-        alt: "Veerabathini Sai Ashwanth — Engineering Portfolio",
+        alt: "Veerabathini Sai Ashwanth engineering portfolio",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Veerabathini Sai Ashwanth — Senior Software Engineer",
+    title: "Veerabathini Sai Ashwanth | Senior Software Engineer",
     description:
       "2+ years shipping production Next.js platforms, React Native apps, and interactive 3D interfaces.",
     images: ["/images/studio-workspace-light.jpg"],
